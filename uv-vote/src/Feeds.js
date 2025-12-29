@@ -190,7 +190,9 @@ function Feeds() {
         feedKeys.forEach((itm) => {
           resObj.data.feeds[itm].feeds.map((itm) => {
             let unescapedTitle = unescape(itm.title);
+            let unescapedDescription = unescape(itm.description || "");   
             itm.title = unescapedTitle;
+            itm.description = unescapedDescription;
             itm.tags = createTags(itm.tags, feedReceivers);
             return itm;
           });
@@ -584,7 +586,7 @@ function Feeds() {
                                   <div className='title'>{itm.title}</div>
                                   <div className='description-info'><Button variant='outline-info' onClick={() => {
                                     setDescriptionShow(prevState => ({ ...prevState, [ind]: !descriptionShow[ind] }));
-                                  }}><img src={descriptionShow[ind] ? '../chevron-up.svg' : '../chevron-down.svg'} alt='more info' title='more info' />Learn More</Button></div>
+                                  }}><img src={'../claude.svg'} alt='more info' title='more info' /> AI Description <img src={descriptionShow[ind] ? '../chevron-down.svg' : '../chevron-up.svg'} alt='more info' title='more info' /></Button></div>
                                   <div className={'description'}>
                                     {itm.description && itm.description.length > 0 ? (<div className={descriptionShow[ind] ? 'description-show' : 'description-hide'}>{itm.description}</div>) : (<div className={descriptionShow[ind] ? 'description-show' : 'description-hide'}>No description provided.</div>)}
                                   </div>
