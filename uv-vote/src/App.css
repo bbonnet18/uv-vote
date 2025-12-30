@@ -1,14 +1,16 @@
 /*
-color pallete - mermaid lagoon
+twisted spot palette:
 
-midnight blue: #145DA0
+green: #39b54a
 
-dark blue: #0C2D48
+navy: #1b4975
 
-blue: #2E8BC0
+light blue: #ddf2ff
 
-baby blue: #B1D4E0
+medium blue: #647899
 
+The green that started was the top green 
+and this was at mycolor.space
 
 */
 
@@ -270,10 +272,15 @@ button, .btn {
 
 .conduit-receivers{
   padding: 0.2em !important;
+  margin-right: 5px !important;
   background-color: transparent !important;
-  border: 1px solid black !important;
+  border-bottom: 1px solid rgb(27,73,117, 0.3) !important;
+  border-right: none !important;
+  border-left: none !important;
+  border-top: none !important;
   color: #000 !important;
-  border-radius: 5px !important;
+  border-radius: 0px !important;
+  padding-bottom: 0px !important;
 }
 
 .conduit-receivers .conduit-receiver-label{
@@ -301,14 +308,14 @@ button, .btn {
 }
 
 .local{
-  background-color: #038C7F !important;
+  background-color: #39b54a !important;
 }
 
 .state{
-  background-color: #030A8C !important;
+  background-color: #1b4975 !important;
 }
 .federal{
-  background-color: #0D0D0D !important;
+  background-color: #ddf2ff !important;
 }
 
 .conduit-toast{
@@ -1172,7 +1179,7 @@ Form input.error {
 .vote-buttons{
   width: 80%; 
   padding: 1em;
-  height: auto;
+  height: 60px !important;
 
 }
 
@@ -1283,6 +1290,7 @@ Form input.error {
     background-color: rgb(99, 98, 98);
     height: 100%;
     border-radius: 5px;
+
   }
 }
 
@@ -1356,6 +1364,17 @@ Form input.error {
   margin-left: 5px;
   margin-right: 5px;
   margin-top: 10px;
+  }
+
+  .feeds-table .table-row-buttons .feed-action .vote-buttons{
+    width: 100%; 
+    padding: 10px;
+    height: 50px !important
+  }
+
+  .feeds-table .feed-action .vote-buttons.completed .label{
+    vertical-align: middle;
+    font-size: medium;
   }
 
   .feeds-table .table-row-buttons .feed-action .button-icon{
@@ -1464,6 +1483,14 @@ Form input.error {
   .feeds-table .table-row-buttons .feed-action .button-icon{
     width: 25px;
   }
+
+  .feeds-table .table-row-buttons .feed-action .vote-buttons{
+    width: 100%; 
+    padding: 10px;
+    height: 50px !important
+  }
+
+
 
   .feeds-table .feed-action .vote-buttons.completed img{
     width:27px;
