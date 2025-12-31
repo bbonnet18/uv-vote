@@ -434,21 +434,31 @@ button, .btn {
   margin-top: 10px;
   text-align: left;
 }
-.description div{
+
+.description-item{
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.description-section{
   margin-top: 10px;
+  margin-bottom: 10px;
+  border: 1px solid lightgray;
   font-size: small;
   color: #000;
   text-align: left;
   border-radius: 5px;
+  background-color: #f6f6f6;
   padding: 5px;
-  background-color: rgb(49, 210, 242)
 }
+
 .description-hide{
   display: none;
 }
 .description-show{
   display: block;
 } 
+
 
 .error-img {
   background-position: center;
@@ -791,6 +801,13 @@ Form input.error {
 .modal-dialog.receiver-dialog{
   width: 100% !important;
   margin: 0 auto;
+}
+
+.receivers{
+  display: inline-block;
+  font-size: small;
+  margin-left: 5px;
+  margin-bottom: 10px;
 }
 
 .receiver-dialog{

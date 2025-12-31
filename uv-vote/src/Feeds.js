@@ -588,7 +588,7 @@ function Feeds() {
                                     setDescriptionShow(prevState => ({ ...prevState, [ind]: !descriptionShow[ind] }));
                                   }}><img src={'../claude.svg'} alt='more info' title='more info' /> AI Description <img src={descriptionShow[ind] ? '../chevron-down.svg' : '../chevron-up.svg'} alt='more info' title='more info' /></Button></div>
                                   <div className={'description'}>
-                                    {itm.description && itm.description.length > 0 ? (<div className={descriptionShow[ind] ? 'description-show' : 'description-hide'}>{itm.description}</div>) : (<div className={descriptionShow[ind] ? 'description-show' : 'description-hide'}>No description provided.</div>)}
+                                    {itm.description && itm.description.length > 0 ? (<div className={descriptionShow[ind] ? 'description-show description-section' : 'description-hide'}><div className='description-item'>{itm.description}</div></div>) : (<div className={descriptionShow[ind] ? 'description-show description-section' : 'description-hide'}><div className='descripion-item'>No description provided.</div></div>)}
                                   </div>
                                   <div className='tags'>Tagged: <div className="receivers-action"></div> <div className='receivers'>{itm.tags && Array.isArray(itm.tags) ? (itm.tags.map((itm, ind) => {
                                     return (<>{ind && ind > 0 ? (" ") : (<></>)}<Button key={ind} className={'conduit-receivers'} value={itm.receiverId} onClick={(e) => {
