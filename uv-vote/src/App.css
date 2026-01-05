@@ -430,6 +430,11 @@ button, .btn {
   background-image: url('check2-square.svg');
   background-repeat: no-repeat;
 }
+
+.description-selected{
+  background-color: #B1D4E0;
+}
+
 .description-info{
   margin-top: 10px;
   text-align: left;
@@ -448,7 +453,7 @@ button, .btn {
   color: #000;
   text-align: left;
   border-radius: 5px;
-  background-color: #f6f6f6;
+  background-color: #ddf2ff;
   padding: 5px;
 }
 
@@ -505,6 +510,7 @@ button, .btn {
   margin:auto;
   font-size: smaller;
   border-radius: 5px;
+  text-align: center;
 }
 
 .feeds-table .table-link-col .feed-action .completed img{
@@ -797,7 +803,11 @@ Form input.error {
   width: 80%;
 }
 
-
+.btn-outline-info{
+  background-color: #ddf2ff !important;
+  border-color:#B1D4E0 !important;
+  color:#000 !important;
+}
 .modal-dialog.receiver-dialog{
   width: 100% !important;
   margin: 0 auto;
@@ -947,6 +957,13 @@ Form input.error {
   border-radius: 0 !important;
   margin-left: 10px;
 }
+
+.tagged-title{
+  font-weight: bolder;
+  margin-right: 5px;
+  font-size: medium;
+  vertical-align: text-top;
+}
 .terms{
   font-size: small;
   
@@ -1086,7 +1103,7 @@ Form input.error {
 }
 
 .voter-info-btn{
-  border:2px solid#39b54a !important;
+  border:2px solid #39b54a !important;
   color: black !important;
   font-weight: bolder !important;
   border: none;
@@ -1296,6 +1313,7 @@ Form input.error {
   .feed-action .vote-buttons div{
     overflow: hidden;
     text-overflow: ellipsis;
+    width: 80%;
   }
 
   .feed-action .vote-buttons img{
@@ -1307,7 +1325,7 @@ Form input.error {
     background-color: rgb(99, 98, 98);
     height: 100%;
     border-radius: 5px;
-
+    text-align: center;
   }
 }
 
@@ -1370,9 +1388,9 @@ Form input.error {
 
 
  .feeds-table .table-row-buttons .feed-action{
-  min-height: 50px;
+  /* min-height: 50px;
   max-height: 50px;
-  height: 50px;
+  height: 50px; */
   display:inline-block;
   vertical-align: middle;
   box-sizing: content-box;
@@ -1381,12 +1399,13 @@ Form input.error {
   margin-left: 5px;
   margin-right: 5px;
   margin-top: 10px;
+  margin-bottom: 10px;
   }
 
   .feeds-table .table-row-buttons .feed-action .vote-buttons{
     width: 100%; 
     padding: 10px;
-    height: 50px !important
+    /* height: 50px !important */
   }
 
   .feeds-table .feed-action .vote-buttons.completed .label{
@@ -1484,9 +1503,9 @@ Form input.error {
     display: block;
   }
  .feeds-table .table-row-buttons .feed-action{
-  min-height: 50px;
+  /* min-height: 50px;
   max-height: 50px;
-  height: 50px;
+  height: 50px; */
   display:inline-block;
   vertical-align: middle;
   box-sizing: content-box;
@@ -1504,7 +1523,7 @@ Form input.error {
   .feeds-table .table-row-buttons .feed-action .vote-buttons{
     width: 100%; 
     padding: 10px;
-    height: 50px !important
+    /* height: 50px !important */
   }
 
 

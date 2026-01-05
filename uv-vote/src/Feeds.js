@@ -584,13 +584,13 @@ function Feeds() {
                               <tr key={ind}>
                                 <td key={`${ind}-info`} className='table-info-col'>
                                   <div className='title'>{itm.title}</div>
-                                  <div className='description-info'><Button variant='outline-info' onClick={() => {
+                                  <div className='description-info '><Button variant={descriptionShow[ind] ? 'outline-info description-selected' : 'outline-info'} onClick={() => {
                                     setDescriptionShow(prevState => ({ ...prevState, [ind]: !descriptionShow[ind] }));
                                   }}><img src={'../claude.svg'} alt='more info' title='more info' /> AI Description <img src={descriptionShow[ind] ? '../chevron-down.svg' : '../chevron-up.svg'} alt='more info' title='more info' /></Button></div>
                                   <div className={'description'}>
-                                    {itm.description && itm.description.length > 0 ? (<div className={descriptionShow[ind] ? 'description-show description-section' : 'description-hide'}><div className='description-item'>{itm.description}</div></div>) : (<div className={descriptionShow[ind] ? 'description-show description-section' : 'description-hide'}><div className='descripion-item'>No description provided.</div></div>)}
+                                    {itm.description && itm.description.length > 0 ? (<div className={descriptionShow[ind] ? 'description-show description-section' : 'description-hide'}><div className='description-item'>{itm.description}</div><div className='comment-meta'>Note: This is an AI-generated, human validated description.</div></div>) : (<div className={descriptionShow[ind] ? 'description-show description-section' : 'description-hide'}><div className='descripion-item'>No description provided.</div></div>)}
                                   </div>
-                                  <div className='tags'>Tagged: <div className="receivers-action"></div> <div className='receivers'>{itm.tags && Array.isArray(itm.tags) ? (itm.tags.map((itm, ind) => {
+                                  <div className='tags'><div className="receivers-action"></div> <div className='receivers'><span className='tagged-title'>Tagged: </span>{itm.tags && Array.isArray(itm.tags) ? (itm.tags.map((itm, ind) => {
                                     return (<>{ind && ind > 0 ? (" ") : (<></>)}<Button key={ind} className={'conduit-receivers'} value={itm.receiverId} onClick={(e) => {
                                       getReceiver(e.currentTarget.value);
                                       setTryReceiver(true);
