@@ -38,6 +38,7 @@ function Countdown() {
         <div className='countdown'>
            <div>Days Left to Vote in Q{quarterInfo.quarter?.q}:</div> 
            <div className='count'>{quarterInfo.daysLeftInQuarter}</div>
+           <div className='count-info'>Voting ends on {quarterInfo.quarter?.end.toLocaleDateString()}</div>
         </div>
     );
 }

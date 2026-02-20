@@ -152,7 +152,7 @@ option:disabled {
   font-weight: 500;
   font-size: 1.5em;
   color: #0C2D48; */
-  width: 50%;
+  width: auto;
   display: inline-block;
 }
 
@@ -162,6 +162,12 @@ option:disabled {
 
 button, .btn {
   /* border-radius: 0 !important; */
+}
+
+.btn-primary{
+  background-color: #1b4975 !important;
+  border-color: #0C2D48 !important;
+  font-weight: bolder !important;
 }
 
 
@@ -175,9 +181,12 @@ button, .btn {
   height: 100% !important;
   margin-left: auto;
   margin-right: auto;
+  border: 2px solid rgba(27, 73, 117, 0.3) !important;
 }
 
-
+.card-vertical{
+    margin-top: 0px !important;
+}
 
 .card .card-img-top {
   padding: 0 10px;
@@ -290,11 +299,15 @@ button, .btn {
 }
 
 .countdown{
-  margin-left: 1em;
+  /* margin-left: 1em; */
   font-size: .75em;
   font-weight: bold;
   color: #0C2D48;
-  display: inline-block;
+  /* display: inline-block; */
+  float:right; 
+  height:100%;
+  vertical-align: bottom;
+  margin-top:5px;
 }
 .countdown div{
   display: inline-block;
@@ -305,6 +318,12 @@ button, .btn {
   color:chocolate;
   font-weight: bold;
 
+}
+
+.countdown .count-info{
+  font-size: small;
+  color: gray;
+  display: block;
 }
 
 .local{
@@ -670,8 +689,10 @@ Form input.error {
   background-blend-mode:luminosity;
   background-repeat: no-repeat;
   min-height: 200px;
+  border-radius: 5px;
 
 }
+
 
 .jumbotron-short {
   max-height: 120px;
@@ -930,7 +951,7 @@ Form input.error {
 }
 
 .table-info-col{
-  width: 80%;
+  width: 65%;
 }
 .table-info-col .title{
   font-weight: bolder;
@@ -939,7 +960,7 @@ Form input.error {
 }
 .table-link-col {
   text-align: center;
-  max-width: 20%;
+  max-width: 34%;
 }
 .table-row-buttons{
   display: none;
@@ -1056,6 +1077,10 @@ Form input.error {
   margin:auto;
   text-align: center;
   padding-bottom: 10px;
+}
+
+.u-vote-help{
+  width: 20px;
 }
 
 .u-vote-title{
@@ -1289,6 +1314,11 @@ Form input.error {
   width: auto;
 }
 
+.welcome-icon{
+  width: 40px;
+  vertical-align: bottom;
+}
+
 @keyframes App-logo-spin {
   from {
     transform: rotate(0deg);
@@ -1361,8 +1391,16 @@ Form input.error {
     color:red;
   } */
 
+  .card-vertical{
+    margin-top: 10px !important;
+  }
+
   #aZip {
     margin-left: 0 !important;
+  }
+
+  .jumbotron{
+      background-image: url('statue_of_liberty_banner_md.webp');
   }
 
   .step-one {
@@ -1425,6 +1463,32 @@ Form input.error {
   /* .vote-completed div>img {
     width: 70%;
   } */
+
+  .video-holder{
+    text-align: center;
+  }
+  .video-holder .video-facade{
+    display: block;
+    margin:auto;
+  }
+}
+
+@media screen and (max-width: 900px) {
+
+  .banner-text {
+    position: relative;
+    top: 20px;
+    left: 0px;
+  }
+
+}
+
+@media screen and (max-width: 768px) {
+
+  .jumbotron{
+      background-image: url('statue_of_liberty_banner_sm.webp');
+  }
+
 }
 
 @media screen and (max-width: 600px) {
@@ -1450,11 +1514,14 @@ Form input.error {
     padding: 1px 2px !important;
   }
   
-
+  /* .countdown{
+    float:none; 
+  } */
   .countdown div{
     display: inline-block;
     font-size: small;
   }
+
 
   /* .feeds-table .table-link-col .feed-action{
     width:100%;
@@ -1465,7 +1532,7 @@ Form input.error {
   } */
 
   .jumbotron {
-    opacity: 0.6;
+    /* opacity: 0.6; */
     left: 0;
     top: 0;
     height: 200px;
@@ -1558,8 +1625,7 @@ Form input.error {
 @media screen and (max-width: 400px) {
 
   .countdown{
-    font-size: small;
-    display: block;
+    font-size: x-small;
     margin-left:0px; 
   }
 
