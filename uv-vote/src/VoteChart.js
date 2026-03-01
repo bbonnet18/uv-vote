@@ -2,7 +2,8 @@ import './App.css';
 import { Container, Row, Spinner } from "react-bootstrap";
 import { useEffect, useState } from 'react';
 import axios from "axios";
-import { csvToChartConfig } from './utils/csvChartConfig';
+//import { csvToChartConfig } from './utils/csvChartConfig';
+import config from './config';
 
 import {
     Chart as ChartJS,
@@ -65,7 +66,7 @@ function VoteChart(props) {
         const checkData = async () => {
             setLoading(true);
             if (props && props.surveyId)
-                await getCSVData(props.surveyId);
+                await getChartData(props.surveyId);
         }
         checkData();
     }, [])
@@ -73,30 +74,44 @@ function VoteChart(props) {
     // csvData state is no longer used; processing happens in getCSVWithAxios
     // we can remove this effect entirely.
 
-    const getCSVData = async (surveyId) => {
-        try {
-            let myData = await getCSVWithAxios();
-            setLoading(false);
-        } catch (error) {
-            console.error("Error loading CSV data:", error);
-            setLoading(false);
-        }
-    }
+    // const getCSVData = async (surveyId) => {
+    //     try {
+    //         let myData = await getCSVWithAxios();
+    //         setLoading(false);
+    //     } catch (error) {
+    //         console.error("Error loading CSV data:", error);
+    //         setLoading(false);
+    //     }
+    // }
 
-    const getCSVWithAxios = async () => {
-        try {
-            // Replace with the actual path to your CSV file
-            const response = await axios.get(`https://statistics.u-vote.us/${props.surveyId}Stats.csv`, {
-                headers: {
-                    "Accept": "text/csv"
-                }
-            });
+    // const getCSVWithAxios = async () => {
+    //     try {
+    //         // Replace with the actual path to your CSV file
+    //         const response = await axios.get(`https://statistics.u-vote.us/${props.surveyId}Stats.csv`, {
+    //             headers: {
+    //                 "Accept": "text/csv"
+    //             }
+    //         });
 
-            // Use shared helper to convert CSV text straight into chart configs
-            const configs = await csvToChartConfig(response.data);
-            setVoteCharts(configs);
+    //         // Use shared helper to convert CSV text straight into chart configs
+    //         const configs = await csvToChartConfig(response.data);
+    //         setVoteCharts(configs);
+    //         setLoading(false);
+    //     } catch (err) {
+    //         setError(err);
+    //         setLoading(false);
+    //     }
+    // }
+
+    const getChartData = async (surveyId) => {
+        try{
+            const response = await axios.get(`${config.apiBaseUrl}/stats/parse/${surveyId}Stats.csv`);
+            const chartData = response.data;
+            const currentCharts = [];
+            currentCharts.push(chartData);     
+            setVoteCharts(currentCharts);
             setLoading(false);
-        } catch (err) {
+        }catch(err){
             setError(err);
             setLoading(false);
         }
@@ -111,7 +126,7 @@ function VoteChart(props) {
                 <Row>
                     {voteCharts && voteCharts.length ? (
                         voteCharts.map((voteChart, ind) => {
-                            return (<Bar key={`chart-${ind}`} data={voteChart} options={options} />)
+                            return (<><h4>{voteChart.question.text}</h4><Bar key={`chart-${ind}`} data={voteChart.chartData} options={options} /></>)
                         })) : (<span>No votes</span>)
                     }
                 </Row>
