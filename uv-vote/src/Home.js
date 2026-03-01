@@ -81,7 +81,7 @@ function Home() {
         setLoading(true);
 
         const payload = {
-          voterKey: key
+          voterkey: key
         }
         const resObj = await axios.post(`${config.apiBaseUrl}/votes`, payload, { withCredentials: true });
 

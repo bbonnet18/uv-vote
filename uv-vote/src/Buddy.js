@@ -73,7 +73,7 @@ function Buddy() {
   }
 
 // checks to see if the address entered is a real address and offers options 
-  const checkAddress = async (val, hasSecondary = false) => {
+  const checkAddress = async (val, hassecondary = false) => {
 
     // For apartments and other mult-unit dwellings, include unit number in the search
     // allow the user to select an entry with multiple units and then that
@@ -92,7 +92,7 @@ function Buddy() {
     try {
       const payload = { 
         address: val, 
-        hasSecondary: hasSecondary
+        hassecondary: hassecondary
       };
        
       let res = await axios.post(`${config.apiBaseUrl}/address`, payload, { withCredentials: true });
@@ -292,10 +292,10 @@ function Buddy() {
             </Row>
             <Row className='mb-2'>
               <Col lg={2}>
-                <Form.Label id="aDOB">DOB</Form.Label>
+                <Form.Label id="adob">dob</Form.Label>
               </Col>
               <Col lg={10}>
-                <Form.Control id="DOB" name="DOB" size="lg" type="text" pattern='(0[1-9]|1[1,2,0])\/(0[1-9]|[12][0-9]|3[01])\/(19|20)\d{2}' maxLength={10} minLength={10} placeholder="MM/DD/YYYY" value={dob} onChange={checkDate} required />
+                <Form.Control id="dob" name="dob" size="lg" type="text" pattern='(0[1-9]|1[1,2,0])\/(0[1-9]|[12][0-9]|3[01])\/(19|20)\d{2}' maxLength={10} minLength={10} placeholder="MM/DD/YYYY" value={dob} onChange={checkDate} required />
                 <Form.Text muted>
                   You must be 18 or older
                 </Form.Text>
