@@ -2,7 +2,6 @@ import './App.css';
 import { Container, Row, Spinner } from "react-bootstrap";
 import { useEffect, useState } from 'react';
 import axios from "axios";
-//import { csvToChartConfig } from './utils/csvChartConfig';
 import config from './config';
 
 import {
@@ -32,7 +31,7 @@ ChartJS.register(
 
 function VoteChart(props) {
     const [voteCharts, setVoteCharts] = useState([]); // actual chart config data
-    const [error, setError] = useState(null);
+    const [error, setError] = useState(false);
     const [loading, setLoading] = useState(false);
 
     const options = {
@@ -71,48 +70,16 @@ function VoteChart(props) {
         checkData();
     }, [])
 
-    // csvData state is no longer used; processing happens in getCSVWithAxios
-    // we can remove this effect entirely.
-
-    // const getCSVData = async (surveyId) => {
-    //     try {
-    //         let myData = await getCSVWithAxios();
-    //         setLoading(false);
-    //     } catch (error) {
-    //         console.error("Error loading CSV data:", error);
-    //         setLoading(false);
-    //     }
-    // }
-
-    // const getCSVWithAxios = async () => {
-    //     try {
-    //         // Replace with the actual path to your CSV file
-    //         const response = await axios.get(`https://statistics.u-vote.us/${props.surveyId}Stats.csv`, {
-    //             headers: {
-    //                 "Accept": "text/csv"
-    //             }
-    //         });
-
-    //         // Use shared helper to convert CSV text straight into chart configs
-    //         const configs = await csvToChartConfig(response.data);
-    //         setVoteCharts(configs);
-    //         setLoading(false);
-    //     } catch (err) {
-    //         setError(err);
-    //         setLoading(false);
-    //     }
-    // }
-
     const getChartData = async (surveyId) => {
         try{
-            const response = await axios.get(`${config.apiBaseUrl}/stats/parse/${surveyId}Stats.csv`);
-            const chartData = response.data;
-            const currentCharts = [];
-            currentCharts.push(chartData);     
-            setVoteCharts(currentCharts);
+            const response = await axios.get(`${config.apiBaseUrl}/stats/parse-multiple/${surveyId}Stats.csv`);
+            const chartData = response.data; 
+            const questions = chartData.questions || [];
+            setError(false);
+            setVoteCharts(questions);
             setLoading(false);
         }catch(err){
-            setError(err);
+            setError(true);
             setLoading(false);
         }
     }
@@ -126,9 +93,14 @@ function VoteChart(props) {
                 <Row>
                     {voteCharts && voteCharts.length ? (
                         voteCharts.map((voteChart, ind) => {
-                            return (<><h4>{voteChart.question.text}</h4><Bar key={`chart-${ind}`} data={voteChart.chartData} options={options} /></>)
+                            return (<><h4>{voteChart.questionText}</h4>
+                             <Bar key={`chart-${ind}`} data={voteChart.chartData} options={options} />
+                            </>)
                         })) : (<span>No votes</span>)
                     }
+                    {error && <div className="chart-error">
+                            <img src="/emoji-frown.svg" alt="Error loading chart" style={{ width: '50px', height: '50px' }} />
+                        <div >Error loading chart data!</div></div>}
                 </Row>
             )
             }

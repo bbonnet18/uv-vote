@@ -198,7 +198,17 @@ button, .btn {
   text-align: left;
 }
 
-
+.chart-error{
+  text-align: center;
+}
+.chart-error img{
+  width: 50px;
+}
+.chart-error div{
+  color: red;
+  font-weight: bold;
+  margin-top: 10px;
+}
 
 .choices.inactive{
   opacity: .5;
